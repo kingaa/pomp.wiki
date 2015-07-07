@@ -8,7 +8,7 @@
 
 ## [[Code snippets|code-snippets]]
 
-## [[Publications using **pomp**|]]
+## [[Publications using **pomp**|publications-using-pomp]]
 
 
 ***
