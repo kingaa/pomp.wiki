@@ -1,4 +1,0 @@
-# pomp wiki
-
-## FAQ
-
