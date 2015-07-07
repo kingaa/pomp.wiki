@@ -6,7 +6,7 @@
 
 ## [[FAQ|frequently-asked-questions]]
 
-## [[Code snippets|code-snippets]
+## [[Code snippets|code-snippets]]
 
 ## [[Publications using **pomp**|]]
 
