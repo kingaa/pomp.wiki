@@ -4,7 +4,7 @@
 
 ***
 
-## [[FAQ|frequently-asked-questions]]
+## [[FAQ|FAQ]]
 
 ## [[Code snippets|code-snippets]]
 
