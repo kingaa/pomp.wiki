@@ -1,5 +1,10 @@
 # Code snippets
 
+## Use this page to post useful snippets of code
+
+
+***
+### Test of ability to compile and dynamically load C
 The following tests whether you have the ability to compile codes and dynamically link them into an `R` session:
 ```
 cat("#include <R.h>\nvoid hello (void) {Rprintf(\"hello world!\\n\");}",file="hello.c")
@@ -12,3 +17,4 @@ If it works, you should see
 hello world!
 list()
 ```
+***
