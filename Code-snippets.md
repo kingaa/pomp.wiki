@@ -17,4 +17,5 @@ If it works, you should see
 hello world!
 list()
 ```
+If it doesn't work, consult the installation instructions for your system!
 ***
