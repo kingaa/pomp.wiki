@@ -15,3 +15,8 @@
     list()
     ```
     If it doesn't work, consult the [installation instructions](http://kingaa.github.io/pomp/install.html).
+
+1. Why do I get an error message about `gfortran` when I try to install **pomp** from source on my Mac?
+
+    Compilation of **pomp** requires a fortran compiler, which has not been installed on your system.
+        See the [installation instructions](http://kingaa.github.io/pomp/install.html).
