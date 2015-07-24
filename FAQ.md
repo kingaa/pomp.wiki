@@ -35,3 +35,5 @@
     FC = ~/gfortran/usr/local/bin/gfortran
     FLIBS = -L~/gfortran/usr/local/lib
     ```
+
+1. Is the likelihood `mif` gives me the same as the likelihood I get from `pfilter`?
