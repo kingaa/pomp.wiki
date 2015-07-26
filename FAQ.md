@@ -37,3 +37,5 @@
     ```
 
 1. Is the likelihood `mif` gives me the same as the likelihood I get from `pfilter`?
+
+1. How can I explore the likelihood surface efficiently?
