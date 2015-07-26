@@ -8,9 +8,9 @@
 Frequently asked questions
 
 ## [[pimp my pomp|pimp-my-pomp]]
-Bits of code and advice
+Tips, tricks, advice, and examples.
 
-## [[Publications using pomp|pomp-publications]]
-Publications using `pomp`
+## [[pomp pubs|pomp-publications]]
+If you use `pomp` in a publication, tell us about it here!
 
 ***
