@@ -1,6 +1,8 @@
 # Publications using **pomp**
 
-If you use `pomp` in a publication, please give the citation here.
+If you use **pomp** in a publication, please give the citation here.
+
+Please cite **pomp** according to the instructions given by `citation("pomp")`.
 
 - D. T. S. Hayman (2015).
   [Biannual birth pulses allow filoviruses to persist in bat populations](http://dx.doi.org/10.1098/rspb.2014.2591).

@@ -48,3 +48,12 @@
 	
 	To compute the likelihood at a point returned by `mif` or `mif2`, it is necessary to re-run the particle filter.
 	By doing the latter several times, one can obtain a more accurate estimate of the likelihood along with a measure of the associated uncertainty.
+
+1. What's the proper way to cite **pomp**?
+
+	To cite the package, please be so kind as to follow the instructions given by executing 
+	```
+	citation("pomp")
+	```
+	in an **R** session.
+
