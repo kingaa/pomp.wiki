@@ -56,4 +56,6 @@
 	citation("pomp")
 	```
 	in an **R** session.
-
+	
+	If you do use **pomp** in a publication, let us know!
+	Send an email with the citation, and we'll include it in [the bibliography](http://kingaa.github.io/pomp/biblio.html).
