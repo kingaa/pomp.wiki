@@ -10,7 +10,7 @@ By keeping a record of all parameter points visited, along with the computed lik
 Doing this can be as simple as maintaining a CSV file with one column for each parameter, plus the likelihood (and s.e.).
 It can be useful to supplement this with an indication of the name of the model and any other qualifying information.
 
-## Reproducibility on a cluster or multicore machine via `bake`, `stew`, and `freeze`
+## Reproducibility on a multicore machine via `bake`, `stew`, and `freeze`
 
 It is often the case that heavy **pomp** computations are best performed in parallel on a cluster or multi-core machine. 
 This poses some challenges in trying to ensure reproducibility and avoiding repetition of expensive calculations. 
