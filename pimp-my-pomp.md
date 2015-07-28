@@ -1,4 +1,4 @@
-# pimp my pomp
+# Pimp my pomp
 
 Use this page to post tips, tricks, advice, and examples.
 
