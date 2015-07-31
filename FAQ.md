@@ -59,3 +59,8 @@
 	
 	If you do use **pomp** in a publication, let us know!
 	Send an email with the citation, and we'll include it in [the bibliography](http://kingaa.github.io/pomp/biblio.html).
+
+1. How can I include a vector of variables in a `Csnippet`?
+
+	See [this entry to the "Pimp my pomp" wiki](https://github.com/kingaa/pomp/wiki/pimp-my-pomp#how-can-i-include-a-vector-of-variables-in-a-csnippet).
+	
