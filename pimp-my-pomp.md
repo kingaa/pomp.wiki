@@ -66,9 +66,9 @@ Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
 
 ## How can I include a vector of variables in a Csnippet?
 
-C snippets can make use of any feature of the C language. In particular,
+`Csnippet`s can make use of any feature of the C language. In particular,
 we can use pointers to give access to arrays. For example, consider the
-following simulator Csnippets, which implements a simple chain of random
+following simulator `Csnippet`s, which implement a simple chain of random
 variables.
 
 ```
