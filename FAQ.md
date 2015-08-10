@@ -25,7 +25,8 @@ Why can't I run the demos, or use the `Csnippet` facility, or otherwise take adv
 If your system does not support `R CMD SHLIB`, you won't be able to use
 these facilities. To check this, run the following code snippet:
 
-    cat("#include <R.h>\nvoid hello (void) {Rprintf(\"hello world!\\n\");}",file="hello.c")
+    cat("#include <R.h>\nvoid hello (void) {Rprintf(\"hello world!\\n\");}",
+        file="hello.c")
     system("R CMD SHLIB hello.c")
     dyn.load(paste0("hello",.Platform$dynlib.ext))
     .C("hello",PACKAGE="hello")
