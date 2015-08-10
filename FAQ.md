@@ -1,11 +1,20 @@
 ### Frequently asked questions
 
+* [How can I submit an effective request for help?](#how-can-i-submit-an-effective-request-for-help)
 * [Why can't I run the demos, or use the Csnippet facility, or otherwise take advantage of the acceleration afforded by <code>pomp</code>'s use of compiled native codes?](#why-cant-i-run-the-demos-or-use-the-csnippet-facility-or-otherwise-take-advantage-of-the-acceleration-afforded-by-pomps-use-of-compiled-native-codes)
 * [Why do I get an error message about gfortran when I try to install <strong>pomp</strong> from source on my Mac?](#why-do-i-get-an-error-message-about-gfortran-when-i-try-to-install-pomp-from-source-on-my-mac)
 * [Is the likelihood mif gives me the same as the likelihood I get from <code>pfilter</code>?](#is-the-likelihood-mif-gives-me-the-same-as-the-likelihood-i-get-from-pfilter)
 * [What's the proper way to cite <strong>pomp</strong>?](#whats-the-proper-way-to-cite-pomp)
 * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
 
+## How can I submit an effective request for help?
+
+Before submitting a request, examine the error messages and try to figure out what they are telling you by reading the help pages and/or the [package tutorials](http://kingaa.github.io/pomp/vignettes).
+Check to see if you are using the latest version of **pomp**: if not, check to see if the problem you have is solved by upgrading to the latest version.
+If you still have a problem, then submit a request for help via the [Issues page](http://kingaa.github.io/pomp/issues).
+Include in your request---at a minimum---the code that you ran that produced the error, together with a transcript of the **R** session that gave the errors.
+Make sure to run `sessionInfo()` in your session, so that I can see what version of **pomp** you are using, what version of **R**, what kind of machine you have, etc.
+Better still, construct a minimal example that will reproduce the error: this allows for the most efficient solution of problems.
 
 ## Why can't I run the demos, or use the `Csnippet` facility, or otherwise take advantage of the acceleration afforded by `pomp`'s use of compiled native codes?
 
