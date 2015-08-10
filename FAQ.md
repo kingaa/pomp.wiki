@@ -1,10 +1,10 @@
 ### Frequently asked questions
 
-    * [Why can't I run the demos, or use the Csnippet facility, or otherwise take advantage of the acceleration afforded by <code>pomp</code>'s use of compiled native codes?](#why-cant-i-run-the-demos-or-use-the-csnippet-facility-or-otherwise-take-advantage-of-the-acceleration-afforded-by-pomps-use-of-compiled-native-codes)
-    * [Why do I get an error message about gfortran when I try to install <strong>pomp</strong> from source on my Mac?](#why-do-i-get-an-error-message-about-gfortran-when-i-try-to-install-pomp-from-source-on-my-mac)
-    * [Is the likelihood mif gives me the same as the likelihood I get from <code>pfilter</code>?](#is-the-likelihood-mif-gives-me-the-same-as-the-likelihood-i-get-from-pfilter)
-    * [What's the proper way to cite <strong>pomp</strong>?](#whats-the-proper-way-to-cite-pomp)
-    * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
+* [Why can't I run the demos, or use the Csnippet facility, or otherwise take advantage of the acceleration afforded by <code>pomp</code>'s use of compiled native codes?](#why-cant-i-run-the-demos-or-use-the-csnippet-facility-or-otherwise-take-advantage-of-the-acceleration-afforded-by-pomps-use-of-compiled-native-codes)
+* [Why do I get an error message about gfortran when I try to install <strong>pomp</strong> from source on my Mac?](#why-do-i-get-an-error-message-about-gfortran-when-i-try-to-install-pomp-from-source-on-my-mac)
+* [Is the likelihood mif gives me the same as the likelihood I get from <code>pfilter</code>?](#is-the-likelihood-mif-gives-me-the-same-as-the-likelihood-i-get-from-pfilter)
+* [What's the proper way to cite <strong>pomp</strong>?](#whats-the-proper-way-to-cite-pomp)
+* [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
 
 
 ## Why can't I run the demos, or use the `Csnippet` facility, or otherwise take advantage of the acceleration afforded by `pomp`'s use of compiled native codes?

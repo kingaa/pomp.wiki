@@ -1,8 +1,8 @@
 ### Tips, tricks, advice, and examples.
 
-    * [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
-    * [Reproducibility on a multicore machine via bake, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
-    * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
+* [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
+* [Reproducibility on a multicore machine via bake, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
+* [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
 
 
 ## Keeping a database of parameter-space explorations
