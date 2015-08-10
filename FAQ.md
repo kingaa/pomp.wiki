@@ -1,9 +1,74 @@
 ### Frequently asked questions
 
-1. [[How can I submit an effective request for help?]]
-1. [Why can't I run the demos, or use the `Csnippet` facility, or otherwise take advantage of the acceleration afforded by `pomp`'s use of compiled native codes?](./why-cant-i-run-the-demos)
-1. [Why do I get an error message about `gfortran` when I try to install **pomp** from source on my Mac?](./mac-gfortran)
-1. [Is the likelihood `mif` gives me the same as the likelihood I get from `pfilter`?](./mif-vs-pfilter-likelihood)
-1. [What's the proper way to cite **pomp**?](how-to-cite-pomp)
-1. [How can I include a vector of variables in a `Csnippet`?](./how-can-i-include-a-vector-of-variables-in-a-csnippet)
+    * [Why can't I run the demos, or use the Csnippet facility, or otherwise take advantage of the acceleration afforded by <code>pomp</code>'s use of compiled native codes?](#why-cant-i-run-the-demos-or-use-the-csnippet-facility-or-otherwise-take-advantage-of-the-acceleration-afforded-by-pomps-use-of-compiled-native-codes)
+    * [Why do I get an error message about gfortran when I try to install <strong>pomp</strong> from source on my Mac?](#why-do-i-get-an-error-message-about-gfortran-when-i-try-to-install-pomp-from-source-on-my-mac)
+    * [Is the likelihood mif gives me the same as the likelihood I get from <code>pfilter</code>?](#is-the-likelihood-mif-gives-me-the-same-as-the-likelihood-i-get-from-pfilter)
+    * [What's the proper way to cite <strong>pomp</strong>?](#whats-the-proper-way-to-cite-pomp)
+    * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
+
+
+## Why can't I run the demos, or use the `Csnippet` facility, or otherwise take advantage of the acceleration afforded by `pomp`'s use of compiled native codes?
+
+If your system does not support `R CMD SHLIB`, you won't be able to use these facilities.  To check this, run the following code snippet:
+```
+cat("#include <R.h>\nvoid hello (void) {Rprintf(\"hello world!\\n\");}",
+    file="hello.c")
+system("R CMD SHLIB hello.c")
+dyn.load(paste0("hello",.Platform$dynlib.ext))
+.C("hello",PACKAGE="hello")
+```
+If it works, you should see
+```
+hello world!
+list()
+```
+If it doesn't work, consult the [installation instructions](http://kingaa.github.io/pomp/install.html).
+
+## Why do I get an error message about `gfortran` when I try to install **pomp** from source on my Mac?
+
+Compilation of **pomp** requires a fortran compiler, which has not been installed (or not installed properly) on your system.
+See the [installation instructions](http://kingaa.github.io/pomp/install.html).
+If you do download a binary version of GCC fortran and wish to install it, first unpack the directory in a safe place (such as `~/gfortran`) and edit your `~/.R/Makevars` file to inform **R** as to where the compiler is.
+Thus for example, I did
+```
+mkdir ~/gfortran
+cd ~/gfortran
+curl -O http://r.research.att.com/libs/gfortran-4.8.2-darwin13.tar.bz2
+tar jxvf gfortran-4.8.2-darwin13.tar.bz2
+rm -f gfortran-4.8.2-darwin13.tar.bz2
+```
+then edited my `~/.R/Makevars` file to include the following lines
+```
+F77 = ~/gfortran/usr/local/bin/gfortran
+FC = ~/gfortran/usr/local/bin/gfortran
+FLIBS = -L~/gfortran/usr/local/lib
+```
+
+## Is the likelihood `mif` gives me the same as the likelihood I get from `pfilter`?
+
+No.  As its name suggests, iterated filtering (IF) algorithms (those implemented in **pomp** as `mif` and `mif2`) work by iteratively performing particle filtering on a model, but that model is slightly different from the focal model.
+In particular, IF pertubs the parameters of the model by adding random noise to them.
+Actually, if one were to simulate from this model, the parameters would be taking random walks.
+This effectively smooths the likelihood surface, combats particle depletion, and---critically for IF---allows local exploration of the parameter space.
+The likelihood that `mif` and `mif2` report is the estimated likelihood of this perturbed model.
+It can be either higher or lower than that of the focal model.
+Iterated filtering works by gradually reducing the magnitude of the perturbations with successive iterations ("cooling"), so that the perturbed model gradually becomes more similar to the focal model.
+
+To compute the likelihood at a point returned by `mif` or `mif2`, it is necessary to re-run the particle filter.
+By doing the latter several times, one can obtain a more accurate estimate of the likelihood along with a measure of the associated uncertainty.
+
+## What's the proper way to cite **pomp**?
+
+To cite the package, please be so kind as to follow the instructions given by executing 
+```
+citation("pomp")
+```
+in an **R** session.
+
+If you do use **pomp** in a publication, let us know!
+Send an email with the citation, and we'll include it in [the bibliography](http://kingaa.github.io/pomp/biblio.html).
+
+## How can I include a vector of variables in a `Csnippet`?
+
+See [this entry to the "Pimp my pomp" wiki](https://github.com/kingaa/pomp/wiki/pimp-my-pomp#how-can-i-include-a-vector-of-variables-in-a-csnippet).
 
