@@ -1,5 +1,3 @@
-## How can I submit an effective request for help?
-
 Before submitting a request, examine the error messages and try to figure out what they are telling you by reading the help pages and/or the [package tutorials](http://kingaa.github.io/pomp/vignettes).
 Check to see if you are using the latest version of **pomp**: if not, check to see if the problem you have is solved by upgrading to the latest version.
 If you still have a problem, then submit a request for help via the [Issues page](http://kingaa.github.io/pomp/issues).
