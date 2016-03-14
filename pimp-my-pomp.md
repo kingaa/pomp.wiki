@@ -69,4 +69,4 @@ Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
 
 ## How can I include a vector of variables in a `Csnippet`?
 
-See [this entry in the FAQ](https://kingaa.github.io/pomp/vignettes/FAQ.html#how-can-i-include-a-vector-of-variables-in-a-csnippet).
+See [this entry in the FAQ](https://kingaa.github.io/pomp/FAQ.html#how-can-i-include-a-vector-of-variables-in-a-csnippet).
