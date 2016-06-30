@@ -134,7 +134,7 @@ sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
                  nsim=15,as=TRUE,include=TRUE)
 
 ```
-Note that the simulation starts at <code>t0=-8</code> (as defined in the pomp object), therefore resulting in value accumulated over 8 instead of 1 day in the accumulator variable H which can be seen when plotting the simulation results
+Note that the simulation starts at <code>t0=-8</code> (as defined in the pomp object), therefore the accumulator variable H collects events over 8 days instead of 1 day for day 0 which can be seen when plotting the simulation results
 ```
                  sims_na %>%
   melt(id=c("sim","time")) %>%
@@ -150,3 +150,6 @@ sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),times=c(0:1
 see also [how to deal with accumulator variables and t0 much less than t[1].](# How to deal with accumulator variables and t0 much less than t[1])
 
 ## How to deal with accumulator variables and t0 much less than t[1]
+
+As shown [above](#How to handle missing data), the accumulator variable collects events between any two observations in the time series provided, i.e. were the missing data at day 5 not flagged as NA but represented by a missing row the the accumulator variable would have collected events over 2 days which usually will not represent what is listed in time series data.
+
