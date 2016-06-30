@@ -76,6 +76,56 @@ See [this entry in the FAQ](https://kingaa.github.io/pomp/FAQ.html#how-can-i-inc
 
 ##How to handle missing data
 Time series data are typically collected over equidistant time points, though often with missing data within the observation period. These should be flagged as NA in the time series in order to be properly interpreted by pomp.
-You may for example look at a modified variant of [the SIR model describing the influenza outbreak in a boarding school]{http://kingaa.github.io/sbied/stochsim/stochsim.html}:
+You may for example look at a modified variant of [the SIR model describing the influenza outbreak in a boarding school](http://kingaa.github.io/sbied/stochsim/stochsim.html):
+```
+read.csv(text="
+B,day
+NA,   0 
+1,   1
+6,   2
+26,  3
+73,  4
+NA,  5
+293, 6
+258, 7
+236, 8
+191, 9
+124,10
+69, 11
+26, 12
+11, 13
+4,  14
+")->bsflu_na
 
+## ----plot data----------------------------------------------------------------
+bsflu_melt <-melt(bsflu_na, id.var='day')
+bsflu_melt <-na.omit(bsflu_melt)
+ggplot(data=bsflu_melt, aes(x=day, y=value, color=variable)) + 
+  geom_line() + geom_point()
+```
+The data set shows a missing value at day 0 (which had not been flagged in the original data set) and at day 5 which is represented by the same SIR model and measurement models as in the [original example](http://kingaa.github.io/sbied/stochsim/stochsim.html)
+
+```
+sir_step <- Csnippet("
+  double dN_SI = rbinom(S,1-exp(-Beta*I/N*dt));
+  double dN_IR = rbinom(I,1-exp(-gamma*dt));
+  S -= dN_SI;
+  I += dN_SI - dN_IR;
+  R += dN_IR;
+  H += dN_IR;
+  //Output for debugging
+  Rprintf(\"  %f \\t %f \\n  \",I,H);
+")
+
+sir_init <- Csnippet("
+  S = N-1;
+  I = 1;
+  R = 0;
+  H = 0;
+")
+
+dmeas <- Csnippet("lik = dbinom(B,H,rho,give_log);")
+rmeas <- Csnippet("B = rbinom(H,rho);")
+
+```
 
