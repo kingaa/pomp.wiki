@@ -72,3 +72,10 @@ Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
 ## How can I include a vector of variables in a `Csnippet`?
 
 See [this entry in the FAQ](https://kingaa.github.io/pomp/FAQ.html#how-can-i-include-a-vector-of-variables-in-a-csnippet).
+
+
+##How to handle missing data
+Time series data are typically collected over equidistant time points, though often with missing data within the observation period. These should be flagged as NA in the time series in order to be properly interpreted by pomp.
+You may for example look at a modified variant of [the SIR model describing the influenza outbreak in a boarding school]{http://kingaa.github.io/sbied/stochsim/stochsim.html}:
+
+
