@@ -103,7 +103,7 @@ bsflu_melt <-na.omit(bsflu_melt)
 ggplot(data=bsflu_melt, aes(x=day, y=value, color=variable)) + 
   geom_line() + geom_point()
 ```
-The data set shows a missing value at day 0 (which had not been flagged in the original data set) and at day 5 which is represented by the same SIR model and measurement models as in the [original example](http://kingaa.github.io/sbied/stochsim/stochsim.html)
+The data set shows a missing value at day 0 (which had not been flagged in the original data set) and at day 5 for which a pomp object is created that represents the same SIR model and measurement models as in the [original example](http://kingaa.github.io/sbied/stochsim/stochsim.html)
 
 ```
 sir_step <- Csnippet("
@@ -127,5 +127,9 @@ sir_init <- Csnippet("
 dmeas <- Csnippet("lik = dbinom(B,H,rho,give_log);")
 rmeas <- Csnippet("B = rbinom(H,rho);")
 
+pomp(bsflu_na,time="day",t0=-8,rprocess=euler.sim(sir_step,delta.t=1/12),initializer=sir_init, rmeasure=rmeas,dmeasure=dmeas,
+     zeronames="H",paramnames=c("Beta","gamma","N", "rho"),statenames=c("S","I","R","H")) -> sir_na
+
 ```
+Note that the simulation starts at <code>t0=-8</code>, therefore resulting in value accumulated over 8 instead of 1 day in the accumulator variable H.
 
