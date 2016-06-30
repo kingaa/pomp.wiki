@@ -97,7 +97,6 @@ NA,  5
 4,  14
 ")->bsflu_na
 
-## ----plot data----------------------------------------------------------------
 bsflu_melt <-melt(bsflu_na, id.var='day')
 bsflu_melt <-na.omit(bsflu_melt)
 ggplot(data=bsflu_melt, aes(x=day, y=value, color=variable)) + 
