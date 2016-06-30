@@ -151,5 +151,18 @@ see also [how to deal with accumulator variables and t0 much less than t[1].](# 
 
 ## How to deal with accumulator variables and t0 much less than t[1]
 
-As shown [above](#How to handle missing data), the accumulator variable collects events between any two observations in the time series provided, i.e. were the missing data at day 5 not flagged as NA but represented by a missing row the the accumulator variable would have collected events over 2 days which usually will not represent what is listed in time series data.
+As shown [above](#How to handle missing data), the accumulator variable collects events between any two observations in the time series provided, i.e. were the missing data at day 5 not flagged as NA but represented by a missing row the the accumulator variable would have collected events over 2 days which usually will not represent what is listed in time series data. A similar issue arises if the simulation needs to start at t0 much less than t[1] which can be circumvented by introducing a "missing value" at t[0] as shown above. The accumulator variable shows a proper value for the first data point in the time series at t[1] which can be seen when plotting the subset starting at t[1].
+
+```
+sims_na %>%
+  subset(time>"0")%>%
+  melt(id=c("sim","time")) %>%
+  ggplot(aes(x=time,group=sim,color=sim,y=value))+
+  geom_line()+
+  facet_wrap(~variable,scales="free_y")               
+
+```
+
+
+
 
