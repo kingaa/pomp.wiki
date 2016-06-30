@@ -127,8 +127,10 @@ sir_init <- Csnippet("
 dmeas <- Csnippet("lik = dbinom(B,H,rho,give_log);")
 rmeas <- Csnippet("B = rbinom(H,rho);")
 
-pomp(bsflu_na,time="day",t0=-8,rprocess=euler.sim(sir_step,delta.t=1/12),initializer=sir_init, rmeasure=rmeas,dmeasure=dmeas,
-     zeronames="H",paramnames=c("Beta","gamma","N", "rho"),statenames=c("S","I","R","H")) -> sir_na
+pomp(bsflu_na,time="day",t0=-8,rprocess=euler.sim(sir_step,delta.t=1/12),
+     initializer=sir_init, rmeasure=rmeas,dmeasure=dmeas,
+     zeronames="H",paramnames=c("Beta","gamma","N", "rho"),
+     statenames=c("S","I","R","H")) -> sir_na
 
 sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
                  nsim=15,as=TRUE,include=TRUE)
@@ -136,7 +138,7 @@ sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
 ```
 Note that the simulation starts at <code>t0=-8</code> (as defined in the pomp object), therefore the accumulator variable H collects events over 8 days instead of 1 day for day 0 which can be seen when plotting the simulation results
 ```
-                 sims_na %>%
+  sims_na %>%
   melt(id=c("sim","time")) %>%
   ggplot(aes(x=time,group=sim,color=sim,y=value))+
   geom_line()+
@@ -144,8 +146,8 @@ Note that the simulation starts at <code>t0=-8</code> (as defined in the pomp ob
 ```
 While the range of simulations can be set via 
 ```
-sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),times=c(0:14),
-                 nsim=15,as=TRUE,include=TRUE)
+sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
+                    times=c(0:14), nsim=15,as=TRUE,include=TRUE)
 ```
 see also [how to deal with accumulator variables and t0 much less than t[1].](# How to deal with accumulator variables and t0 much less than t[1])
 
@@ -154,7 +156,7 @@ see also [how to deal with accumulator variables and t0 much less than t[1].](# 
 As shown [above](#How to handle missing data), the accumulator variable collects events between any two observations in the time series provided, i.e. were the missing data at day 5 not flagged as NA but represented by a missing row the the accumulator variable would have collected events over 2 days which usually will not represent what is listed in time series data. A similar issue arises if the simulation needs to start at t0 much less than t[1] which can be circumvented by introducing a "missing value" at t[0] as shown above. The accumulator variable shows a proper value for the first data point in the time series at t[1] which can be seen when plotting the subset starting at t[1].
 
 ```
-sims_na %>%
+  sims_na %>%
   subset(time>"0")%>%
   melt(id=c("sim","time")) %>%
   ggplot(aes(x=time,group=sim,color=sim,y=value))+
