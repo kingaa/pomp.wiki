@@ -130,6 +130,23 @@ rmeas <- Csnippet("B = rbinom(H,rho);")
 pomp(bsflu_na,time="day",t0=-8,rprocess=euler.sim(sir_step,delta.t=1/12),initializer=sir_init, rmeasure=rmeas,dmeasure=dmeas,
      zeronames="H",paramnames=c("Beta","gamma","N", "rho"),statenames=c("S","I","R","H")) -> sir_na
 
-```
-Note that the simulation starts at <code>t0=-8</code>, therefore resulting in value accumulated over 8 instead of 1 day in the accumulator variable H.
+sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
+                 nsim=15,as=TRUE,include=TRUE)
 
+```
+Note that the simulation starts at <code>t0=-8</code> (as defined in the pomp object), therefore resulting in value accumulated over 8 instead of 1 day in the accumulator variable H which can be seen when plotting the simulation results
+```
+                 sims_na %>%
+  melt(id=c("sim","time")) %>%
+  ggplot(aes(x=time,group=sim,color=sim,y=value))+
+  geom_line()+
+  facet_wrap(~variable,scales="free_y")
+```
+While the range of simulations can be set via 
+```
+sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),times=c(0:14),
+                 nsim=15,as=TRUE,include=TRUE)
+```
+see also [how to deal with accumulator variables and t0 much less than t[1].](# How to deal with accumulator variables and t0 much less than t[1])
+
+## How to deal with accumulator variables and t0 much less than t[1]
