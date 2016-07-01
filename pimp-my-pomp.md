@@ -4,7 +4,7 @@
 * [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
 * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
 * [How to handle missing data](#how-to-handle-missing-data)
-* [How to deal with accumulator variables and t0 much less than t[1]](#how-to-deal-with-accumulator-variables-and-t0-much-less-than-t1)
+* [How to deal with accumulator variables and t0 much less than t[1]](#how-to-deal-with-accumulator-variables-when-t0-is-much-less-than-t1)
 
 
 ## Keeping a database of parameter-space explorations
@@ -77,7 +77,7 @@ See [this entry in the FAQ](https://kingaa.github.io/pomp/FAQ.html#how-can-i-inc
 ## How to handle missing data
 
 Missing data are a common complication.
-**pomp** can handle `NA`s in the data, but the measurement model probability density function, `dmeasure`, if it is needed, must be written so as to deal with `NA`s appropriately.
+**pomp** can handle NAs in the data, but the measurement model probability density function, `dmeasure`, if it is needed, must be written so as to deal with NAs appropriately.
 For example, look at the following variant of [the SIR model describing the influenza outbreak in a boarding school](http://kingaa.github.io/sbied/stochsim/stochsim.html):
 ```
 library(pomp)
@@ -109,9 +109,9 @@ dat %>%
   ggplot(aes(x=day, y=B)) +
   geom_line() + geom_point()
 ```
+Data are missing at days 0 and 5.
 
-The data are missing at days 0 and 5.
-We create a `pomp` object implementing a simple SIR process model and a binomial measurement model, as in the [original example](http://kingaa.github.io/short-course/stochsim/stochsim.html).
+We create a `pomp` object implementing a simple SIR process model and a binomial measurement model, as in the [original example](http://kingaa.github.io/short-course/stochsim/stochsim.html#the-boarding-school-flu-outbreak).
 The only difference is in the `dmeasure`:
 
 ```
@@ -152,7 +152,7 @@ dat %>%
 ```
 
 Note that the `dmeasure` returns a likelihood of 1 (log likelihood 0) for the missing data.
-[What's the probability of not observing anything if you don't look?]
+[What's the probability of seeing something if you don't look?]
 When there is an observation, it returns a binomial likelihood as usual.
 
 Our simulations now include simulations of the missing data,
@@ -181,7 +181,7 @@ sir_na %>%
 
 In the above particle filter computation, notice that the effective sample size (ESS) is full, as it should be, when the missing data contribute no information.
 
-## How to deal with accumulator variables and t0 much less than t[1]
+## How to deal with accumulator variables when t0 is much less than t[1]
 
 As shown [above](#How to handle missing data), the accumulator variable collects events between any two observations in the time series provided, i.e. were the missing data at day 5 not flagged as NA but represented by a missing row the the accumulator variable would have collected events over 2 days which usually will not represent what is listed in time series data. A similar issue arises if the simulation needs to start at t0 much less than t[1] which can be circumvented by introducing a "missing value" at t[0] as shown above. The accumulator variable shows a proper value for the first data point in the time series at t[1] which can be seen when plotting the subset starting at t[1].
 
