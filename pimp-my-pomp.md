@@ -3,8 +3,8 @@
 * [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
 * [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
 * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
-* [How to handle missing data](#How-to-handle-missing-data)
-* [How to deal with accumulator variables and t0 much less than t[1]](# How to deal with accumulator variables and t0 much less than t[1])
+* [How to handle missing data](#how-to-handle-missing-data)
+* [How to deal with accumulator variables and t0 much less than t[1]](#how-to-deal-with-accumulator-variables-and-t0-much-less-than-t[1])
 
 
 ## Keeping a database of parameter-space explorations
@@ -74,35 +74,45 @@ Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
 See [this entry in the FAQ](https://kingaa.github.io/pomp/FAQ.html#how-can-i-include-a-vector-of-variables-in-a-csnippet).
 
 
-##How to handle missing data
-Time series data are typically collected over equidistant time points, though often with missing data within the observation period. These should be flagged as NA in the time series in order to be properly interpreted by pomp.
-You may for example look at a modified variant of [the SIR model describing the influenza outbreak in a boarding school](http://kingaa.github.io/sbied/stochsim/stochsim.html):
+## How to handle missing data
+
+Missing data are a common complication.
+**pomp** can handle `NA`s in the data, but the measurement model probability density function, `dmeasure`, if it is needed, must be written so as to deal with `NA`s appropriately.
+For example, look at the following variant of [the SIR model describing the influenza outbreak in a boarding school](http://kingaa.github.io/sbied/stochsim/stochsim.html):
 ```
+library(pomp)
+library(magrittr)
+library(ggplot2)
+library(reshape2)
+
 read.csv(text="
 B,day
-NA,   0 
-1,   1
-6,   2
-26,  3
-73,  4
-NA,  5
-293, 6
-258, 7
-236, 8
-191, 9
+NA,0
+1,1
+6,2
+26,3
+73,4
+NA,5
+293,6
+258,7
+236,8
+191,9
 124,10
-69, 11
-26, 12
-11, 13
-4,  14
-")->bsflu_na
+69,11
+26,12
+11,13
+4,14
+") -> dat
 
-bsflu_melt <-melt(bsflu_na, id.var='day')
-bsflu_melt <-na.omit(bsflu_melt)
-ggplot(data=bsflu_melt, aes(x=day, y=value, color=variable)) + 
+dat %>%
+  na.omit() %>%
+  ggplot(aes(x=day, y=B)) +
   geom_line() + geom_point()
 ```
-The data set shows a missing value at day 0 (which had not been flagged in the original data set) and at day 5 for which a pomp object is created that represents the same SIR model and measurement models as in the [original example](http://kingaa.github.io/sbied/stochsim/stochsim.html)
+
+The data are missing at days 0 and 5.
+We create a `pomp` object implementing a simple SIR process model and a binomial measurement model, as in the [original example](http://kingaa.github.io/short-course/stochsim/stochsim.html).
+The only difference is in the `dmeasure`:
 
 ```
 sir_step <- Csnippet("
@@ -112,8 +122,6 @@ sir_step <- Csnippet("
   I += dN_SI - dN_IR;
   R += dN_IR;
   H += dN_IR;
-  //Output for debugging
-  Rprintf(\"  %f \\t %f \\n  \",I,H);
 ")
 
 sir_init <- Csnippet("
@@ -123,32 +131,55 @@ sir_init <- Csnippet("
   H = 0;
 ")
 
-dmeas <- Csnippet("lik = dbinom(B,H,rho,give_log);")
 rmeas <- Csnippet("B = rbinom(H,rho);")
 
-pomp(bsflu_na,time="day",t0=-8,rprocess=euler.sim(sir_step,delta.t=1/12),
-     initializer=sir_init, rmeasure=rmeas,dmeasure=dmeas,
-     zeronames="H",paramnames=c("Beta","gamma","N", "rho"),
-     statenames=c("S","I","R","H")) -> sir_na
+dmeas <- Csnippet("if (ISNA(B)) {
+                    lik = (give_log) ? 0 : 1;
+                  } else {
+                    lik = dbinom(B,H,rho,give_log);
+                  }")
 
-sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
-                 nsim=15,as=TRUE,include=TRUE)
+dat %>%
+  pomp(time="day",t0=0,
+       rprocess=euler.sim(sir_step,delta.t=1/12),
+       initializer=sir_init,
+       rmeasure=rmeas,
+       dmeasure=dmeas,
+       zeronames="H",
+       paramnames=c("Beta","gamma","N", "rho"),
+       statenames=c("S","I","R","H")
+       ) -> sir_na
+```
 
+Note that the `dmeasure` returns a likelihood of 1 (log likelihood 0) for the missing data.
+[What's the probability of not observing anything if you don't look?]
+When there is an observation, it returns a binomial likelihood as usual.
+
+Our simulations now include simulations of the missing data,
 ```
-Note that the simulation starts at <code>t0=-8</code> (as defined in the pomp object), therefore the accumulator variable H collects events over 8 days instead of 1 day for day 0 which can be seen when plotting the simulation results
-```
-  sims_na %>%
-  melt(id=c("sim","time")) %>%
-  ggplot(aes(x=time,group=sim,color=sim,y=value))+
+sir_na %>%
+  simulate(params=c(Beta=3,gamma=2,rho=0.9,N=2600),
+           nsim=10,as.data.frame=TRUE,include.data=TRUE) %>%
+  ggplot(aes(x=time,y=B,group=sim,color=sim=="data"))+
   geom_line()+
-  facet_wrap(~variable,scales="free_y")
+  guides(color=FALSE)+
+  theme_bw()
 ```
-While the range of simulations can be set via 
+and the particle filter handles the missing data correctly:
 ```
-sims_na <- simulate(sir_na,params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
-                    times=c(0:14), nsim=15,as=TRUE,include=TRUE)
+sir_na %>%
+  pfilter(Np=1000,params=c(Beta=3,gamma=2,rho=0.9,N=2600)) %>%
+  as.data.frame() %>%
+  subset(select=-cond.loglik) %>%
+  melt(id="time") %>%
+  ggplot(aes(x=time,y=value,color=variable))+
+  guides(color=FALSE)+
+  geom_line()+
+  facet_wrap(~variable,ncol=1,scales='free_y')+
+  theme_bw()
 ```
-see also [how to deal with accumulator variables and t0 much less than t[1].](# How to deal with accumulator variables and t0 much less than t[1])
+
+In the above particle filter computation, notice that the effective sample size (ESS) is full, as it should be, when the missing data contribute no information.
 
 ## How to deal with accumulator variables and t0 much less than t[1]
 
