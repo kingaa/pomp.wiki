@@ -4,7 +4,7 @@
 * [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
 * [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
 * [How to handle missing data](#how-to-handle-missing-data)
-* [How to deal with accumulator variables and t0 much less than t[1]](#how-to-deal-with-accumulator-variables-when-t0-is-much-less-than-t1)
+* [How to deal with accumulator variables when t0 is much less than t[1]](#how-to-deal-with-accumulator-variables-when-t0-is-much-less-than-t1)
 
 
 ## Keeping a database of parameter-space explorations
@@ -183,18 +183,118 @@ In the above particle filter computation, notice that the effective sample size 
 
 ## How to deal with accumulator variables when t0 is much less than t[1]
 
-As shown [above](#How to handle missing data), the accumulator variable collects events between any two observations in the time series provided, i.e. were the missing data at day 5 not flagged as NA but represented by a missing row the the accumulator variable would have collected events over 2 days which usually will not represent what is listed in time series data. A similar issue arises if the simulation needs to start at t0 much less than t[1] which can be circumvented by introducing a "missing value" at t[0] as shown above. The accumulator variable shows a proper value for the first data point in the time series at t[1] which can be seen when plotting the subset starting at t[1].
+As described in the documentation (`?pomp`), **pomp** allows you to define "accumulator variables" that collect events occurring between observations.
+The example [above](#how-to-handle-missing-data) illustrates this.
 
+In that example, we took `t0` equal to the first observation time.
+Sometimes we want to take `t0` to be much earlier.
+For example, if we wish to posit that the initial state of the unobserved Markov process is distributed at `t0` according to its stationary distribution, one way to achieve this is to put `t0` so early that simulations will equilibrate before the first observation is made.
+
+This is straightforward, but the presence of accumulator variables leads to a small twist.
+Let's look at the boarding-school flu example to illustrate.
 ```
-  sims_na %>%
-  subset(time>"0")%>%
-  melt(id=c("sim","time")) %>%
-  ggplot(aes(x=time,group=sim,color=sim,y=value))+
+library(pomp)
+library(magrittr)
+library(ggplot2)
+library(reshape2)
+
+sir_step <- Csnippet("
+  double dN_SI = rbinom(S,1-exp(-Beta*I/N*dt));
+  double dN_IR = rbinom(I,1-exp(-gamma*dt));
+  S -= dN_SI;
+  I += dN_SI - dN_IR;
+  R += dN_IR;
+  H += dN_IR;
+  ")
+
+sir_init <- Csnippet("
+  S = N-1;
+  I = 1;
+  R = 0;
+  H = 0;
+")
+
+rmeas <- Csnippet("B = rbinom(H,rho);")
+
+dmeas <- Csnippet("if (ISNA(B)) {
+                  lik = (give_log) ? 0 : 1;
+} else {
+                  lik = dbinom(B,H,rho,give_log);
+}")
+
+read.csv(text="
+day,B
+1,3
+2,8
+3,28
+4,76
+5,222
+6,293
+7,257
+8,237
+9,192
+10,126
+11,70
+12,28
+13,12
+14,5
+") -> dat
+
+dat %>%
+  pomp(time="day",t0=-8,
+       rprocess=euler.sim(sir_step,delta.t=1/12),
+       initializer=sir_init,
+       rmeasure=rmeas,
+       dmeasure=dmeas,
+       zeronames="H",
+       paramnames=c("Beta","gamma","N", "rho"),
+       statenames=c("S","I","R","H")
+       ) -> bsflu
+```
+Note that, as [above](#how-to-handle-missing-data), we've allowed for the possibility of NAs in the data.
+
+Now let's look at the data and some simulations from the model.
+```
+bsflu %>%
+  as.data.frame() %>%
+  ggplot(aes(x=time,y=B))+
+  geom_point()+geom_line()+
+  theme_bw()
+
+bsflu %>%
+  simulate(params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
+           nsim=10,as.data.frame=TRUE,include.data=TRUE) %>%
+  ggplot(aes(x=time,y=B,group=sim,color=sim=="data"))+
   geom_line()+
-  facet_wrap(~variable,scales="free_y")               
-
+  guides(color=FALSE)+
+  theme_bw()
 ```
+The data plot looks fine, but what's going on with the simulations?
+It's easy to understand: we are assuming that there is one infectious host at `t = t0 = -8` days.
+In most of the simulations, this leads to a number of new infections, which the `H` variable accumulates from `t=-8` to `t=1`, the time of our first observation.
+But our first observation is not the number of new cases to have occurred in the last 9 days, but the number that occurred (and were reported) in the last 1 day.
 
+We can fix this by introducing a fictitious "observation" at `t=0`, with missing data, i.e., by assuming we observed nothing at `t=0`:
+```
+dat %>%
+  rbind(data.frame(day=0,B=NA)) %>%
+  arrange(day) %>%
+  pomp(time="day",t0=-8,
+       rprocess=euler.sim(sir_step,delta.t=1/12),
+       initializer=sir_init,
+       rmeasure=rmeas,
+       dmeasure=dmeas,
+       zeronames="H",
+       paramnames=c("Beta","gamma","N", "rho"),
+       statenames=c("S","I","R","H")
+  ) -> bsflu
 
-
-
+bsflu %>%
+  simulate(params=c(Beta=1.5,gamma=1,rho=0.9,N=2600),
+           nsim=10,as.data.frame=TRUE,include.data=TRUE) %>%
+  subset(time>=1) %>%
+  ggplot(aes(x=time,y=B,group=sim,color=sim=="data"))+
+  geom_line()+
+  guides(color=FALSE)+
+  theme_bw()
+```
