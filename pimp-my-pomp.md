@@ -77,9 +77,9 @@ See [this entry in the FAQ](https://kingaa.github.io/pomp/FAQ.html#how-can-i-inc
 ## How to handle missing data
 
 See [FAQ 3.3](http://kingaa.github.io/pomp/FAQ.html#how-do-i-deal-with-missing-data).
-Thanks to @christelpei for the question and the answer.
+Thanks to [@christelpei](https://github.com/christelpei) for the question and the answer.
 
 ## How to deal with accumulator variables when t0 is much less than t[1]
 
 See [FAQ 3.4](http://kingaa.github.io/pomp/FAQ.html#i-have-t0-much-less-than-t1.-how-do-i-deal-with-accumulator-variables-in-this-case).
-Again, thanks to @christelpei for the question and the answer.
+Again, thanks to [@christelpei](https://github.com/christelpei) for the question and the answer.
