@@ -199,6 +199,7 @@ library(pomp)
 library(magrittr)
 library(ggplot2)
 library(reshape2)
+library(plyr)
 
 sir_step <- Csnippet("
   double dN_SI = rbinom(S,1-exp(-Beta*I/N*dt));
