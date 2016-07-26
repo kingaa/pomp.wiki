@@ -84,6 +84,7 @@ library(pomp)
 library(magrittr)
 library(ggplot2)
 library(reshape2)
+library(plyr)
 
 read.csv(text="
 B,day
@@ -155,7 +156,9 @@ Note that the `dmeasure` returns a likelihood of 1 (log likelihood 0) for the mi
 [What's the probability of seeing something if you don't look?]
 When there is an observation, it returns a binomial likelihood as usual.
 
-Our simulations now include simulations of the missing data,
+To check for missing data, note that we use the `ISNA` macro, which is [part of **R**'s C API](https://cran.r-project.org/doc/manuals/r-release/R-exts.html#Missing-and-special-values).
+
+Our simulations now fill in simulated values for the missing data,
 ```
 sir_na %>%
   simulate(params=c(Beta=3,gamma=2,rho=0.9,N=2600),
@@ -170,7 +173,6 @@ and the particle filter handles the missing data correctly:
 sir_na %>%
   pfilter(Np=1000,params=c(Beta=3,gamma=2,rho=0.9,N=2600)) %>%
   as.data.frame() %>%
-  subset(select=-cond.loglik) %>%
   melt(id="time") %>%
   ggplot(aes(x=time,y=value,color=variable))+
   guides(color=FALSE)+
