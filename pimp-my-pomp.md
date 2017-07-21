@@ -2,9 +2,6 @@
 
 * [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
 * [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
-* [How can I include a vector of variables in a Csnippet?](#how-can-i-include-a-vector-of-variables-in-a-csnippet)
-* [How to handle missing data](#how-to-handle-missing-data)
-* [How to deal with accumulator variables when t0 is much less than t[1]](#how-to-deal-with-accumulator-variables-when-t0-is-much-less-than-t1)
 
 
 ## Keeping a database of parameter-space explorations
