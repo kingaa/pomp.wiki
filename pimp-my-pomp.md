@@ -65,3 +65,24 @@ these are stored in `pfilter2.rda` to be retrieved if the snippet is run a secon
 
 Like `bake` and `stew`, the `freeze` function temporarily sets the state of the RNG and evaluates an arbitrary **R** expression, and finally returns the RNG state to its *status quo ante*. 
 Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
+
+## Potential solution for compilation error in Windows 
+
+1. Install Rtools (not a R package), installer can be downloaded [here](https://cran.r-project.org/bin/windows/Rtools/). During the installation, please tick the “edit system PATH” box.
+
+2. If somehow Rtools was not successfully added to system PATH, you can manually add Rtools directory to PATH in Windows control panel. 
+
+3. To test whether R is linked with Rtools, run following command in R:
+```
+library(devtools)
+setup_rtools(cache = TRUE, debug = FALSE)
+```  
+
+4. If the code above returns "TRUE" but compilation error still presents, run following code to manually link R with Rtools. You need to run this command first every time you restart R (Better solution yet to be found).
+```
+library(devtools)
+find_rtools()
+has_devel()
+``` 
+
+*(This solution works on Windows 10, R v3.4.2, Rtools3.4)*
