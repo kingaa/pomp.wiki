@@ -2,7 +2,7 @@
 
 * [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
 * [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
-
+* [Potential solution for compilation error in Windows ](#potential-solution-for-compilation-error-in-windows)
 
 ## Keeping a database of parameter-space explorations
 
@@ -68,17 +68,18 @@ Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
 
 ## Potential solution for compilation error in Windows 
 
-1. Install Rtools (not a R package), installer can be downloaded [here](https://cran.r-project.org/bin/windows/Rtools/). During the installation, please tick the “edit system PATH” box.
-
-2. If somehow Rtools was not successfully added to system PATH, you can manually add Rtools directory to PATH in Windows control panel. 
-
-3. To test whether R is linked with Rtools, run following command in R:
+1. Install **Rtools** (not an **R** package).
+The installer can be downloaded [here](https://cran.r-project.org/bin/windows/Rtools/). 
+During the installation, tick the "edit system PATH" box.
+2. If somehow **Rtools** was not successfully added to system PATH, you can manually add **Rtools** directory to PATH in the Windows control panel. 
+3. To test whether **R** is linked with **Rtools**, run following command in **R**:
 ```
 library(devtools)
 setup_rtools(cache = TRUE, debug = FALSE)
 ```  
-
-4. If the code above returns "TRUE" but compilation error still presents, run following code to manually link R with Rtools. You need to run this command first every time you restart R (Better solution yet to be found).
+4. If the code above returns `TRUE` but compilation error still presents, run following code to manually link **R** with **Rtools**.
+You need to run this command first every time you restart **R**.
+A better solution has yet to be found.
 ```
 library(devtools)
 find_rtools()
