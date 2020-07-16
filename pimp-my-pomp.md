@@ -68,10 +68,14 @@ Unlike `bake` and `stew`, `freeze` neither stores nor retrieves results.
 
 ## Potential solution for compilation error in Windows 
 
+
+
 1. Install **Rtools** (not an **R** package).
 The installer can be downloaded [here](https://cran.r-project.org/bin/windows/Rtools/). 
-During the installation, tick the "edit system PATH" box.
-2. If somehow **Rtools** was not successfully added to system PATH, you can manually add **Rtools** directory to PATH in the Windows control panel. 
+There is also a new [Youtube video](https://youtu.be/lmIhiT_QsPE) showing how to install **Rtools**.
+
+2. If somehow **Rtools** was not successfully added to system PATH, you can manually add **Rtools** directory to PATH in the Windows control panel.
+The [**Rtools** installation instructions](https://cran.r-project.org/bin/windows/Rtools/#putting-rtools-on-the-path) (and the [video](https://youtu.be/lmIhiT_QsPE)) show how to do this in an **R** session.
 3. To test whether **R** is linked with **Rtools**, run following command in **R**:
 ```
 library(pkgbuild)
@@ -87,3 +91,7 @@ has_devel()
 ``` 
 
 *(This solution works on Windows 7, R v4.0.0, Rtools4.0)*
+
+## Pro-tip: Don't use white space in file or directory names.
+
+
