@@ -3,6 +3,8 @@
 * [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
 * [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
 * [Potential solution for compilation error in Windows ](#potential-solution-for-compilation-error-in-windows)
+* [Pro-tip: When using **Rstudio**, turn off automatic save and restore of global workspace](#pro-tip-when-using-rstudio-turn-off-automatic-save-and-restore-of-global-workspace)
+* [Pro-tip: Never use whitespace in file or directory names](#pro-tip-never-use-whitespace-in-file-or-directory-names)
 
 ## Keeping a database of parameter-space explorations
 
@@ -92,6 +94,23 @@ has_devel()
 
 *(This solution works on Windows 7, R v4.0.0, Rtools4.0)*
 
-## Pro-tip: Don't use white space in file or directory names.
+## Pro-tip: When using **Rstudio**, turn off automatic save and restore of global workspace.
 
+By default, when you quit a session, **R** asks whether to save the global session to a hidden file, `.RData`, in the current working directory.
+Presumably because this behavior is annoying, **Rstudio**, by default, answers the "Do you want to save to `.RData`?" question for you, in the affirmative.
+Also by default, and with only an easily overlooked message in the startup banner, **R** loads such a file, re-establishing the workspace at the start of a session.
+Because the file is hidden, and the behavior is easy to forget about, this can lead to errors that are difficult to track down.
+[For example, situations where different results are obtained on different machines during a large parallel computation, despite all the code being precisely the same!]
+For these reasons, it's best to put a stop to all of this skulduggery.
 
+To do so, go to the "Tools" menu in **Rstudio** and select "Global Options".
+Make sure the "Restore .RData into workspace at startup" box is unticked.
+For good measure, set the "Save workspace to .RData on exit" to "Never".
+
+If you ever do want to save your workspace, it's as easy as `save.image(file="<filename>.rda")`;
+restoring the file is a matter of `load("<filename>.rda")`.
+When you do this, the file you create will be visible, as of course it should be since you gain nothing by hiding things from yourself!
+
+## Pro-tip: Never use whitespace in file or directory names.
+
+A perpetual source of annoying errors!  See, e.g., [Issue 115](https://github.com/kingaa/pomp/issues/115).
