@@ -1,10 +1,10 @@
 ### Tips, tricks, advice, and examples.
 
+* [Pro-tip: Never use whitespace in file or directory names](#pro-tip-never-use-whitespace-in-file-or-directory-names)  
+* [Pro-tip: When using **Rstudio**, turn off automatic save and restore of global workspace](#pro-tip-when-using-rstudio-turn-off-automatic-save-and-restore-of-global-workspace)  
+* [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)  
+* [Potential solution for compilation error in Windows ](#potential-solution-for-compilation-error-in-windows)  
 * [Keeping a database of parameter-space explorations](#keeping-a-database-of-parameter-space-explorations)
-* [Reproducibility on a multicore machine via <code>bake</code>, <code>stew</code>, and <code>freeze</code> ](#reproducibility-on-a-multicore-machine-via-bake-stew-and-freeze)
-* [Potential solution for compilation error in Windows ](#potential-solution-for-compilation-error-in-windows)
-* [Pro-tip: When using **Rstudio**, turn off automatic save and restore of global workspace](#pro-tip-when-using-rstudio-turn-off-automatic-save-and-restore-of-global-workspace)
-* [Pro-tip: Never use whitespace in file or directory names](#pro-tip-never-use-whitespace-in-file-or-directory-names)
 
 ## Pro-tip: Never use whitespace in file or directory names.
 
